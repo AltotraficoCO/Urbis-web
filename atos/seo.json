@@ -2,28 +2,28 @@
   "version": 1,
   "paginas": {
     "/": {
-      "titulo": "Urbis EU: apartamentos VIS en Torices, Cartagena",
-      "descripcion": "Urbis EU: apartamentos VIS de hasta 150 SMLV en Torices, Cartagena, sobre planos. Todos con balcón, piscinas y gimnasio. Pide información.",
+      "titulo": "Urbis EU Cartagena: apartamentos VIS en Torices",
+      "descripcion": "Urbis EU en Torices, Cartagena: apartamentos VIS de hasta 150 SMLV sobre planos, con balcón, piscinas y gimnasio. Pide información.",
       "faq": [
         {
-          "pregunta": "¿Dónde queda Urbis EU?",
-          "respuesta": "Urbis EU está en Torices, Cartagena de Indias, entre la calle 43 (calle Bogotá) y la carrera 16, al lado de la Parroquia San José de Torices, a 8 minutos del centro y a 8 minutos del mar."
+          "pregunta": "¿Dónde queda Urbis EU en Cartagena?",
+          "respuesta": "Urbis EU está en Torices, Cartagena de Indias, entre la calle 43 (calle Bogotá) y la carrera 16, al lado de la Parroquia San José de Torices. Está a 8 minutos del centro y a 8 minutos del mar."
         },
         {
           "pregunta": "¿Qué amenidades tiene Urbis EU?",
           "respuesta": "Terraza y BBQ, salón social, gimnasio, salón de juegos, coworking, parque de mascotas y lobby. En la Etapa 2 se suman piscina de adultos, piscina de niños, guardería y cafetería."
         },
         {
-          "pregunta": "¿Todos los apartamentos de Urbis EU tienen balcón?",
+          "pregunta": "¿Los apartamentos de Urbis EU tienen balcón?",
           "respuesta": "Sí. Todos los apartamentos de Urbis EU tienen balcón, con vista hacia puntos de Cartagena como las playas de Marbella, Mallplaza, el Centro Histórico y el aeropuerto Rafael Núñez."
         },
         {
-          "pregunta": "¿Cuánto mide un apartamento Tipo C de Urbis EU?",
-          "respuesta": "El Tipo C de la Etapa 1 tiene 51,74 m² de área construida y 46,93 m² de área privada. Puedes pedir el valor de este apartamento al equipo comercial."
+          "pregunta": "¿Cuánto mide el apartamento Tipo A de Urbis EU?",
+          "respuesta": "El apartamento Tipo A de la Etapa 1 tiene 51,74 m² de área construida y 46,93 m² de área privada. El valor se solicita al equipo comercial."
         },
         {
-          "pregunta": "¿Cómo se paga un apartamento en Urbis EU?",
-          "respuesta": "Primero separas el apartamento, luego pagas la cuota inicial con planes del 30%, del 35% o del 40%, y el saldo se paga a la entrega. Tu asesor te orienta sobre cuotas, plazos y financiación."
+          "pregunta": "¿En cuántas etapas se desarrolla Urbis EU?",
+          "respuesta": "Urbis EU es vivienda de interés social de hasta 150 SMLV, sobre planos, desarrollada en dos etapas."
         }
       ]
     }
