@@ -1,0 +1,30 @@
+/* Pegado al borde izquierdo y centrado en la pantalla, como espejo de la pista de scroll de la derecha.
+   vertical-rl + giro de 180° = texto que se lee de abajo hacia arriba. */
+.sello {
+  position: fixed; z-index: 39; left: 0; top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 5px; border-radius: 0 2px 2px 0;
+  background: rgba(244, 237, 225, .94); color: #14403E;
+  font-family: Arial, Helvetica, sans-serif; font-weight: 700; white-space: nowrap;
+  box-shadow: 2px 4px 16px rgba(11, 37, 36, .18);
+  pointer-events: none;
+}
+/* El giro de 180° deja a la izquierda el borde de cierre del bloque: subrayado de «VIGILADO» como en el sello. */
+.vigilado { font-size: 14px; line-height: 1; letter-spacing: .3em; padding-block-end: 3px; border-block-end: 1.5px solid currentColor; }
+.sfc { font-size: 11px; line-height: 1.1; letter-spacing: .02em; }
+.sfc > span { display: block; }
+
+/* Pantallas angostas: una sola línea para que el sello ocupe menos ancho sobre el contenido. */
+@media (max-width: 1279px) {
+  .sello { padding: 10px 3px; gap: 6px; }
+  .vigilado { font-size: 13px; padding-block-end: 2px; }
+  .sfc > span { display: inline; }
+}
+
+/* Móvil: el contenido arranca a 20 px del borde; el sello se queda en 16 px de ancho para no tocarlo. */
+@media (max-width: 959px) {
+  .sello { padding: 10px 1px; }
+  .vigilado { font-size: 12px; padding-block-end: 1px; border-block-end-width: 1px; }
+}

@@ -182,7 +182,7 @@ export default function ZonasComunes() {
           <div aria-hidden="true" className={s.scrimZonas} />
           <div className={`${s.zonasTitulo} ${yaCambio ? s.tituloFuera : ''}`}>
             <p className={s.eyebrow}>ZONAS COMUNES</p>
-            <h2 className={s.title}>Las mejores amenidades <em>de Torices.</em></h2>
+            <h2 className={s.title}>Amenidades para <em>tu día a día.</em></h2>
           </div>
           <div ref={pie} className={s.pieZonas}>
             <div className={s.filaZonas}>

@@ -62,7 +62,7 @@ export const PLANTA: Record<number, [number, number, number, number]> = {
 export const TOPE_VIS = '150 SMLV';
 
 export const INVERSION = [
-  { titulo: 'Finca raíz en Cartagena', texto: 'Construye patrimonio en Cartagena de Indias, en un barrio conectado con las playas, Mallplaza, el Centro Histórico y el aeropuerto.' },
+  { titulo: 'En Cartagena de Indias', texto: 'En Torices, un barrio conectado con las playas, Mallplaza, el Centro Histórico y el aeropuerto.' },
   { titulo: 'Compra sobre planos', texto: 'Vivienda de interés social de hasta 150 SMLV, en dos etapas.' },
   { titulo: 'Balcón y amenidades', texto: 'Todos los apartamentos tienen balcón. El edificio suma piscinas, gimnasio, salón social y coworking.' },
 ];
@@ -104,5 +104,14 @@ export const FAQS: [string, string][] = [
   ['¿Cómo se paga la cuota inicial?', 'Hay planes con cuota inicial del 30%, del 35% y del 40%. Tu asesor te informa las cuotas y los plazos de cada plan.'],
   ['¿Qué incluye la entrega en obra blanca?', 'Los apartamentos se entregan en obra blanca, con baño y cocina terminados. Solicita al equipo comercial el detalle actualizado del alcance.'],
 ];
+
+// Alianza Fiduciaria (Manual de Publicidad, dic 2026). Textos exigidos por la fiduciaria y la SFC:
+// no cambiar su redacción sin que la apruebe el cliente.
+export const FIDUCIA = {
+  rol: 'Sociedad fiduciaria',
+  nombre: 'Alianza Fiduciaria S.A.',
+  medio: 'Las obligaciones de la fiduciaria son de medio y no de resultado.',
+  negocio: 'Fiducia mercantil de administración inmobiliaria a través de la cual se reciben y administran los recursos entregados por los adquirentes hasta el cumplimiento de las condiciones de giro, momento a partir del cual dichos recursos son puestos a disposición del fideicomitente responsable del desarrollo del proyecto inmobiliario para el desarrollo del proyecto, y la posterior transferencia de las unidades inmobiliarias a la finalización de la construcción del proyecto.',
+};
 
 export const LEGAL = 'El valor de la vivienda corresponderá al menor valor entre el precio pactado y el tope máximo establecido para Vivienda de Interés Social, equivalente a 150 SMMLV vigentes al momento de la escrituración. Las imágenes son representaciones digitales del diseño y pueden variar en su construcción final. Las áreas y los datos aquí publicados pueden variar sin previo aviso. Infórmate en la sala de ventas y con tu asesor comercial antes de tu decisión de compra. Este material no constituye oferta comercial.';

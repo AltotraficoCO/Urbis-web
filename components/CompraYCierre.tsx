@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useRef, type MouseEvent } from 'react';
-import { COMPRA, FAQS, LEGAL, TOPE_VIS } from '@/lib/proyecto';
+import { COMPRA, FAQS, FIDUCIA, LEGAL, TOPE_VIS } from '@/lib/proyecto';
 import Revela from './Revela';
 import { useVentana } from './useCerca';
 import s from './Recorrido.module.css';
@@ -71,8 +71,26 @@ export default function CompraYCierre({ onCta }: { onCta(e: MouseEvent<HTMLAncho
 
       <footer className={s.pie}>
         <div className={s.pieMarca}>
-          <span>Corredor inmobiliario</span>
-          <Image src="/assets/web/logos/araujo-segovia.svg" alt="Araujo y Segovia" width={208} height={45} unoptimized />
+          {/* Publicidad compartida (manual de Alianza): la fiduciaria abajo a la izquierda con su
+              denominación genérica, y la marca no vigilada al lado contrario con el mismo tamaño. */}
+          <div className={s.pieMarcas}>
+            <div className={s.pieFiducia}>
+              <span className={s.pieRol}>{FIDUCIA.rol}</span>
+              <Image className={s.pieLogo} src="/assets/web/logos/alianza-fiduciaria.png" alt={FIDUCIA.nombre} width={1578} height={596} sizes="(max-width: 959px) 45vw, 320px" />
+              <p className={s.pieMedio}>{FIDUCIA.medio}</p>
+            </div>
+            <div className={s.piePromotor}>
+              <span className={s.pieRol}>Proyecto</span>
+              <div className={s.pieUrbis}>
+                <Image src="/assets/urbis-logo-horizontal-blanco.png" alt="Urbis EU" width={694} height={153} sizes="(max-width: 959px) 33vw, 236px" />
+              </div>
+            </div>
+          </div>
+          <p className={s.pieNegocio}>{FIDUCIA.negocio}</p>
+          <div className={s.pieCorredor}>
+            <span>Corredor inmobiliario</span>
+            <Image src="/assets/web/logos/araujo-segovia.svg" alt="Araujo y Segovia" width={208} height={45} unoptimized />
+          </div>
         </div>
         <p>{LEGAL}</p>
       </footer>

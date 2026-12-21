@@ -11,6 +11,7 @@ import ZonasComunes from './ZonasComunes';
 import { TOPE_VIS, tipoDe } from '@/lib/proyecto';
 import { WHATSAPP_URL, WHATSAPP_VISIBLE } from '@/lib/sitio';
 import PistaScroll from './PistaScroll';
+import SelloVigilado from './SelloVigilado';
 import Inversion from './Inversion';
 import Vista from './Vista';
 import Ubicacion from './Ubicacion';
@@ -300,6 +301,7 @@ export default function Landing() {
       </main>
 
       <PistaScroll />
+      <SelloVigilado />
       {WA_BOTON && <div className={`${s.globoWa} ${showSticky ? s.globoWaAlto : ''}`}>{WA_BOTON}</div>}
 
       {!narrow && (
