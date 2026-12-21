@@ -11,7 +11,7 @@ export default function Inversion({ onCta }: { onCta(e: MouseEvent<HTMLAnchorEle
       <div className={s.wrap}>
         <Revela className={s.encabezado}>
           <p className={`${s.kicker} ${s.kickerClaro}`}>PARA INVERTIR</p>
-          <h2 id="inv-titulo" className={`${s.h2} ${s.h2Claro}`}>Tu próximo hogar también puede ser <em>tu próxima inversión.</em></h2>
+          <h2 id="inv-titulo" className={`${s.h2} ${s.h2Claro}`}>Un apartamento propio <em>en Cartagena.</em></h2>
         </Revela>
         <ul className={s.invLista}>
           {INVERSION.map((it, i) => (
