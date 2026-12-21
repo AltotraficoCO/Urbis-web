@@ -22,7 +22,7 @@ import s from './Landing.module.css';
 type Status = 'idle' | 'loading' | 'success' | 'error' | 'unconfigured' | 'limited';
 
 const HDR_OFFSET = 64;
-const PRIVACY_URL = process.env.NEXT_PUBLIC_PRIVACY_URL || '';
+const PRIVACY_URL = process.env.NEXT_PUBLIC_PRIVACY_URL || '/politica-de-datos';
 const MOBILE_STICKY_CTA = true;
 const FIELDS = ['name', 'wa', 'city', 'email', 'consent'] as const;
 const MSGS: Partial<Record<Status, string>> = {
