@@ -20,11 +20,21 @@ export function seoDe(ruta: string): SeoPagina {
   return paginas[ruta] ?? {};
 }
 
-/** Schema FAQPage listo para un <script type="application/ld+json">, o null si no hay preguntas. */
+/** Las preguntas de la ruta. La página las muestra y el schema las repite: Google pide que coincidan. */
+export function faqDe(ruta: string): PreguntaFrecuente[] {
+  return (seoDe(ruta).faq ?? []).filter((f) => f.pregunta?.trim() && f.respuesta?.trim());
+}
+
+/** Datos listos para un <script type="application/ld+json">. Sin `<` crudo: evita cerrar el <script> (guía JSON-LD de Next). */
+export function jsonLd(schema: object): string {
+  return JSON.stringify(schema).replace(/</g, '\\u003c');
+}
+
+/** Schema FAQPage, o null si no hay preguntas. */
 export function faqJsonLd(ruta: string): string | null {
-  const faq = (seoDe(ruta).faq ?? []).filter((f) => f.pregunta?.trim() && f.respuesta?.trim());
+  const faq = faqDe(ruta);
   if (faq.length === 0) return null;
-  const schema = {
+  return jsonLd({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({
@@ -32,7 +42,5 @@ export function faqJsonLd(ruta: string): string | null {
       name: f.pregunta,
       acceptedAnswer: { '@type': 'Answer', text: f.respuesta },
     })),
-  };
-  // Sin `<` crudo: evita cerrar el <script> desde el contenido (guía JSON-LD de Next)
-  return JSON.stringify(schema).replace(/</g, '\\u003c');
+  });
 }
