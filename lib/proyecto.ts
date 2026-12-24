@@ -14,8 +14,7 @@ export const INDICACIONES = ['Entre la calle 43 (calle Bogotá) y la carrera 16'
 
 /** Dirección de la ficha de Google del proyecto. */
 export const DIRECCION = 'Calle 44 # 16-18, Torices, Cartagena de Indias, Bolívar';
-/** El espacio adicional que mencionan otros portales no está confirmado: no se publica. */
-export const HABITACIONES = 2;
+// El número de habitaciones no se publica (Altotráfico, 2026-12-24), aunque lo mencionen otros portales.
 
 // Amenidades según el contexto oficial, sin áreas ni pisos por pedido del cliente. El render del parque infantil exterior se
 // retiró: no figura en la lista. El parque de mascotas no tiene render.
@@ -104,7 +103,6 @@ const marcasDe = (rol: string) => RESPALDO.find(g => g.rol === rol)!.marcas.map(
 export const FICHA_PROYECTO: [string, string][] = [
   ['Qué es', 'Proyecto de apartamentos VIS sobre planos, en dos etapas'],
   ['Dirección', DIRECCION],
-  ['Habitaciones', `${HABITACIONES} por apartamento, con balcón`],
   ['Área construida', 'Entre 51,11 m² y 52,73 m²'],
   ['Área privada', 'Entre 45,59 m² y 48,05 m²'],
   ['Valor', `Vivienda de interés social, hasta ${TOPE_VIS}`],

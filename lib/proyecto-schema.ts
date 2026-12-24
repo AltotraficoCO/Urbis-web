@@ -1,5 +1,5 @@
 import { jsonLd } from './atos-seo';
-import { AMENIDADES, DIRECCION, HABITACIONES, MAPS_URL, TIPOLOGIAS } from './proyecto';
+import { AMENIDADES, DIRECCION, MAPS_URL, TIPOLOGIAS } from './proyecto';
 import { SITE_URL } from './sitio';
 
 const metros = (area: string) => Number(area.replace(' m²', '').replace(',', '.'));
@@ -20,7 +20,6 @@ export function proyectoJsonLd(): string {
     containsPlace: TIPOLOGIAS.map(t => ({
       '@type': 'Apartment',
       name: `Apartamento tipo ${t.k}`,
-      numberOfBedrooms: HABITACIONES,
       floorSize: { '@type': 'QuantitativeValue', value: metros(t.construida), unitCode: 'MTK' },
     })),
   });

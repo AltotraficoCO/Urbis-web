@@ -7,7 +7,7 @@ import Preguntas from '@/components/Preguntas';
 import SelloVigilado from '@/components/SelloVigilado';
 import r from '@/components/Recorrido.module.css';
 import { faqDe, faqJsonLd, seoDe } from '@/lib/atos-seo';
-import { AMENIDADES, COMPRA, DIRECCION, HABITACIONES, INDICACIONES, MAPS_URL, RUTA_TORICES, TIPOLOGIAS, TOPE_VIS } from '@/lib/proyecto';
+import { AMENIDADES, COMPRA, DIRECCION, INDICACIONES, MAPS_URL, RUTA_TORICES, TIPOLOGIAS, TOPE_VIS } from '@/lib/proyecto';
 import s from './torices.module.css';
 
 const { titulo, descripcion } = seoDe(RUTA_TORICES);
@@ -34,7 +34,7 @@ export default function ApartamentosTorices() {
         <h1>Apartamentos VIS sobre planos en Torices, Cartagena</h1>
         <p className={s.entrada}>
           Urbis EU es un proyecto de apartamentos de vivienda de interés social (VIS) sobre planos en la {DIRECCION}.
-          Los apartamentos tienen {HABITACIONES} habitaciones y balcón, valen hasta {TOPE_VIS} y se entregan en obra blanca, con baño y cocina terminados.
+          Los apartamentos tienen balcón, valen hasta {TOPE_VIS} y se entregan en obra blanca, con baño y cocina terminados.
         </p>
         <Link href="/#formulario" data-track="cta_primary_click" className={r.boton}>Quiero recibir información</Link>
         <div className={s.foto}>

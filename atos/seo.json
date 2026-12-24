@@ -22,8 +22,8 @@
           "respuesta": "Los apartamentos se entregan en obra blanca, con baño y cocina terminados. Solicita al equipo comercial el detalle actualizado del alcance."
         },
         {
-          "pregunta": "¿Dónde queda Urbis EU y cuántas habitaciones tienen los apartamentos?",
-          "respuesta": "Urbis EU es un proyecto de apartamentos VIS sobre planos en la Calle 44 # 16-18, barrio Torices, Cartagena de Indias. Los apartamentos tienen 2 habitaciones y balcón, con áreas construidas entre 51,11 m² y 52,73 m²."
+          "pregunta": "¿Dónde queda Urbis EU y qué área tienen los apartamentos?",
+          "respuesta": "Urbis EU es un proyecto de apartamentos VIS sobre planos en la Calle 44 # 16-18, barrio Torices, Cartagena de Indias. Los apartamentos tienen balcón, con áreas construidas entre 51,11 m² y 52,73 m²."
         },
         {
           "pregunta": "¿Quién construye y quién vende Urbis EU?",
@@ -33,7 +33,7 @@
     },
     "/apartamentos-vis-torices-cartagena": {
       "titulo": "Apartamentos VIS sobre planos en Torices, Cartagena | Urbis EU",
-      "descripcion": "Apartamentos VIS de 2 habitaciones sobre planos en Torices, Cartagena: áreas, planes de cuota inicial, entrega en obra blanca y amenidades de Urbis EU.",
+      "descripcion": "Apartamentos VIS sobre planos en Torices, Cartagena: áreas, planes de cuota inicial, entrega en obra blanca y amenidades de Urbis EU.",
       "faq": [
         {
           "pregunta": "¿Hay apartamentos VIS nuevos en Torices, Cartagena?",
