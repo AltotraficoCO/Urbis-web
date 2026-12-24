@@ -1,8 +1,10 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import { RESPALDO } from '@/lib/proyecto';
+import { RESPALDO, RUTA_TORICES } from '@/lib/proyecto';
+import FichaProyecto from './FichaProyecto';
 import Revela from './Revela';
 import s from './Recorrido.module.css';
 
@@ -25,6 +27,11 @@ export default function Respaldo() {
               </ul>
             </div>
           ))}
+        </div>
+        <div className={s.datos}>
+          <h3 className={s.invSub}>El proyecto en datos</h3>
+          <FichaProyecto />
+          <Link href={RUTA_TORICES} className={s.datosLink}>Conoce los apartamentos VIS sobre planos en Torices</Link>
         </div>
       </div>
     </section>
