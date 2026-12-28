@@ -1,6 +1,7 @@
 'use client';
 
 import Image, { getImageProps } from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type MouseEvent } from 'react';
 import { validateLead, type LeadErrors, type LeadForm } from '@/lib/lead';
 import Amenidades from './Amenidades';
@@ -8,6 +9,7 @@ import Apartamentos from './Apartamentos';
 import CompraYCierre from './CompraYCierre';
 import EscenaDiaNoche from './EscenaDiaNoche';
 import ZonasComunes from './ZonasComunes';
+import { RUTA_DISPONIBILIDAD, unidadDe } from '@/lib/disponibilidad';
 import { TOPE_VIS, tipoDe } from '@/lib/proyecto';
 import { WHATSAPP_URL, WHATSAPP_VISIBLE } from '@/lib/sitio';
 import PistaScroll from './PistaScroll';
@@ -72,6 +74,8 @@ export default function Landing() {
   const [formInView, setFormInView] = useState(true);
   const [stickyHidden, setStickyHidden] = useState(false);
   const [apartamento, setApartamento] = useState<number | null>(null);
+  // Apartamento concreto (1904) cuando la persona llega desde /disponibilidad.
+  const [unidad, setUnidad] = useState<number | null>(null);
 
   const heroImg = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
@@ -95,6 +99,11 @@ export default function Landing() {
     };
     const onMq = () => { setNarrow(mq.matches); onScroll(); };
     onMq();
+    const leerApto = () => {
+      const pedida = unidadDe(new URLSearchParams(location.search).get('apto'));
+      if (pedida) { setUnidad(pedida.numero); setApartamento(pedida.posicion); }
+    };
+    leerApto();
     mq.addEventListener('change', onMq);
     window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -125,6 +134,7 @@ export default function Landing() {
 
   const pedirApartamento = (tipo: number, e: MouseEvent<HTMLAnchorElement>) => {
     setApartamento(tipo);
+    setUnidad(null);
     goForm(e);
   };
 
@@ -150,13 +160,13 @@ export default function Landing() {
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, apartamento, page: location.href, company: honeypot.current?.value ?? '', elapsed: Date.now() - shownAt.current }),
+        body: JSON.stringify({ ...form, apartamento, unidad, page: location.href, company: honeypot.current?.value ?? '', elapsed: Date.now() - shownAt.current }),
       });
       if (res.status === 503) { setStatus('unconfigured'); return; }
       if (res.status === 429) { setStatus('limited'); return; }
       if (!res.ok) throw new Error('HTTP ' + res.status);
       setStatus('success');
-      track('form_submit_success', { interest: 'apartamentos', apartamento });
+      track('form_submit_success', { interest: 'apartamentos', apartamento, unidad });
       setTimeout(() => successRef.current?.focus(), 60);
     } catch (err) {
       console.error('[Urbis EU] Error al enviar el formulario', err);
@@ -199,6 +209,9 @@ export default function Landing() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><path d="M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0" /></svg>
                 Torices, Cartagena de Indias
               </p>
+              <Link href={RUTA_DISPONIBILIDAD} onClick={() => track('disponibilidad_click', { label: 'hero' })} className={`${s.disponibilidad} ${s.up}`} style={delay(340)}>
+                <span>Ver disponibilidad</span>{FLECHA}
+              </Link>
             </div>
 
             <div id="formulario" ref={formRef} className={`${s.card} ${s.up}`} style={delay(200)}>
@@ -216,8 +229,8 @@ export default function Landing() {
                     <p className={s.lead}>Déjanos tus datos y recibe información para dar el siguiente paso.</p>
                     {apartamento !== null && (
                       <p className={s.consulta}>
-                        <span>Consultas por el apartamento {apartamento} de la planta, tipo {tipoDe(apartamento).k}.</span>
-                        <button type="button" onClick={() => setApartamento(null)}>Quitar</button>
+                        <span>Consultas por el apartamento {unidad ?? `${apartamento} de la planta`}, tipo {tipoDe(apartamento).k}.</span>
+                        <button type="button" onClick={() => { setApartamento(null); setUnidad(null); }}>Quitar</button>
                       </p>
                     )}
                   </div>

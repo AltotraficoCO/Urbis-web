@@ -19,6 +19,10 @@ npm run dev
 - `public/assets/`: imágenes usadas por la landing.
 - `design/`: fuente original del diseño (`Urbis EU Landing v2.dc.html` es la versión que se implementó; `export/` es la exportación standalone).
 
+## Disponibilidad (`/disponibilidad`)
+
+Los estados viven en `lib/disponibilidad.ts`. Para publicar un corte nuevo del informe de ventas, cambia `CORTE` y `FECHA_CORTE` y comprueba que los totales coincidan con el informe. Ese archivo llega al navegador: nunca pongas precios, clientes, asesores ni observaciones.
+
 ## Protección anti-spam
 
 `app/api/lead/route.ts` filtra los envíos en capas antes de reenviarlos al webhook:

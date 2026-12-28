@@ -1,7 +1,9 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRef, useState, type MouseEvent } from 'react';
+import { RUTA_DISPONIBILIDAD } from '@/lib/disponibilidad';
 import { ETAPA_2, PLANTA, etapaDe, tipoDe } from '@/lib/proyecto';
 import Revela from './Revela';
 import { useVentana } from './useCerca';
@@ -83,6 +85,7 @@ export default function Apartamentos({ onCta }: { onCta(tipo: number, e: MouseEv
                 <span>Pedir valor de este apartamento</span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
               </a>
+              <Link href={RUTA_DISPONIBILIDAD} className={s.datosLink}>Ver qué pisos están disponibles</Link>
             </Revela>
             </div>
             <Revela className={s.plano} retraso={120}>

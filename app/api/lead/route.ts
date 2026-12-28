@@ -1,4 +1,5 @@
 import { checkBotId } from 'botid/server';
+import { unidadDe } from '@/lib/disponibilidad';
 import { digits, validateLead, type LeadForm } from '@/lib/lead';
 import { TIPOLOGIAS, etapaDe } from '@/lib/proyecto';
 import { MIN_FILL_MS, spamReason } from '@/lib/spam';
@@ -45,7 +46,7 @@ export async function POST(req: Request) {
   const verification = await checkBotId();
   if (verification.isBot) return Response.json({ error: 'forbidden' }, { status: 403 });
 
-  let body: Partial<LeadForm> & { page?: string; company?: string; elapsed?: number; apartamento?: unknown };
+  let body: Partial<LeadForm> & { page?: string; company?: string; elapsed?: number; apartamento?: unknown; unidad?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -83,7 +84,9 @@ export async function POST(req: Request) {
 
   // Apartamento elegido en el explorador, si vino desde "Pedir valor de este apartamento".
   const tipoApto = TIPOLOGIAS.find(t => t.posiciones.includes(Number(body.apartamento)));
-  const apartamento = tipoApto ? `Apartamento ${Number(body.apartamento)} de la planta, tipo ${tipoApto.k}, ${etapaDe(Number(body.apartamento)).nombre}` : '';
+  // Desde /disponibilidad llega además el número exacto (1904).
+  const unidad = unidadDe(body.unidad);
+  const apartamento = unidad ? `Apartamento ${unidad.numero}, piso ${unidad.piso}, tipo ${unidad.tipo}, ${unidad.etapa}` : tipoApto ? `Apartamento ${Number(body.apartamento)} de la planta, tipo ${tipoApto.k}, ${etapaDe(Number(body.apartamento)).nombre}` : '';
 
   const payload = {
     name: form.name.trim(),
