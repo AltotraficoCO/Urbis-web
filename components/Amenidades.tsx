@@ -25,7 +25,7 @@ const ICONOS: Record<Icono, ReactNode> = {
 /** Lista completa de amenidades con iconos, después de la galería de fotos. */
 export default function Amenidades() {
   return (
-    <section className={s.amenidades} aria-labelledby="amenidades-titulo">
+    <section id="amenidades" className={s.amenidades} aria-labelledby="amenidades-titulo">
       <div className={`${s.wrap} ${s.amenidadesGrid}`}>
         <Revela className={s.encabezado}>
           <p className={`${s.kicker} ${s.kickerClaro}`}>AMENIDADES</p>

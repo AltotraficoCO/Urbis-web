@@ -21,7 +21,7 @@ npm run dev
 
 ## Disponibilidad (`/disponibilidad`)
 
-Los estados viven en `lib/disponibilidad.ts`. Para publicar un corte nuevo del informe de ventas, cambia `CORTE` y `FECHA_CORTE` y comprueba que los totales coincidan con el informe. Ese archivo llega al navegador: nunca pongas precios, clientes, asesores ni observaciones.
+Los estados viven en `lib/disponibilidad.ts`. Para publicar un corte nuevo del informe de ventas, cambia `CORTE`, `FECHA_CORTE` y `CORTE_ANTERIOR` y comprueba que los totales coincidan con el informe. Ese archivo llega al navegador: nunca pongas precios, clientes, asesores ni observaciones.
 
 ## Protección anti-spam
 

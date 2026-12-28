@@ -2,10 +2,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useState, type MouseEvent } from 'react';
-import { NOMBRE_ESTADO, PISOS, POSICIONES_E1, contar, estadoDe, numeroDe } from '@/lib/disponibilidad';
+import { useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { NOMBRE_ESTADO, PISOS, RANGOS, POSICIONES_E1, contar, estadoDe, numeroDe } from '@/lib/disponibilidad';
 import { ETAPA_2, PLANTA, etapaDe, tipoDe } from '@/lib/proyecto';
-import { TORRE, franja } from './torrePisos';
+import { TORRE, TRAMOS, trazoApto, trazoPiso } from './torrePisos';
 import s from './Disponibilidad.module.css';
 
 const PISO_MAX = PISOS[0];
@@ -13,14 +13,17 @@ const PISO_MIN = PISOS[PISOS.length - 1];
 const FLECHA = <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>;
 
 const libresEn = (piso: number) => contar('disponible', [piso]);
-const textoLibres = (n: number) => (n === 0 ? 'Sin disponibles' : n === 1 ? '1 disponible' : `${n} disponibles`);
+const textoLibres = (n: number) => (n === 0 ? 'Sin disponibles' : n === 1 ? 'Queda uno solo' : n <= 3 ? `Solo quedan ${n}` : `Quedan ${n}`);
 /** Al cambiar de piso se conserva la posición si sigue libre; si no, se abre el primer disponible. */
 const posicionInicial = (piso: number, actual: number) =>
   estadoDe(piso, actual) === 'disponible' ? actual : POSICIONES_E1.find(p => estadoDe(piso, p) === 'disponible') ?? POSICIONES_E1[0];
 
+// Se abre en el piso más alto que todavía tiene disponibles.
+const PISO_INICIAL = PISOS.find(p => libresEn(p) > 0) ?? PISO_MAX;
+
 export default function Disponibilidad() {
-  const [piso, setPiso] = useState(19);
-  const [posicion, setPosicion] = useState(4);
+  const [piso, setPiso] = useState(PISO_INICIAL);
+  const [posicion, setPosicion] = useState(() => posicionInicial(PISO_INICIAL, 0));
   const [encima, setEncima] = useState<number | null>(null);
   const panel = useRef<HTMLElement>(null);
 
@@ -44,14 +47,28 @@ export default function Disponibilidad() {
   const visto = encima ?? piso;
 
   return (
+    <>
+    <div className={s.rangos} role="group" aria-label="Disponibles por altura">
+      {RANGOS.map(r => (
+        <button key={r.desde} type="button" aria-pressed={piso >= r.desde && piso <= r.hasta} onClick={() => elegir(PISOS.find(p => p <= r.hasta && p >= r.desde && libresEn(p) > 0) ?? r.hasta)}>
+          <span>Pisos {r.desde} a {r.hasta}</span>
+          <strong>Quedan {r.quedan} <small>de {r.total}</small></strong>
+        </button>
+      ))}
+    </div>
     <div className={s.tablero}>
       {/* La torre repite la lista de pisos para quien usa el puntero; con teclado o lector se usa la lista. */}
       <div className={s.torre} aria-hidden="true" onMouseLeave={() => setEncima(null)}>
-        <Image src="/assets/web/torre/pisos.webp" alt="" fill preload sizes="(max-width: 959px) 80vw, 340px" />
+        <Image src="/assets/web/torre/dibujo.webp" alt="" fill preload sizes="(max-width: 959px) 80vw, 340px" />
         <svg viewBox={`0 0 ${TORRE.ancho} ${TORRE.alto}`} preserveAspectRatio="xMidYMid slice">
+          {/* Cada apartamento se pinta con su estado, de abajo hacia arriba al cargar. */}
           {PISOS.map(p => (
-            <path key={p} d={franja(p)} className={p === piso ? s.franjaOn : s.franja} onMouseEnter={() => setEncima(p)} onClick={() => elegirYVer(p)} />
+            <g key={p} className={s.pisoPintado} style={{ '--i': p } as CSSProperties}>
+              {TRAMOS.map((t, i) => <path key={t.posicion} d={trazoApto(i, p)} className={s[`pinta_${estadoDe(p, t.posicion)}`]} onMouseEnter={() => setEncima(p)} onClick={() => elegirYVer(p, t.posicion === 6 ? undefined : t.posicion)} />)}
+            </g>
           ))}
+          {visto !== piso && <path d={trazoPiso(visto)} className={s.contorno} />}
+          <path d={trazoPiso(piso)} className={s.contornoOn} />
         </svg>
         <p className={s.torreChip}><strong>Piso {visto}</strong>{textoLibres(libresEn(visto))}</p>
       </div>
@@ -152,5 +169,6 @@ export default function Disponibilidad() {
         </div>
       </section>
     </div>
+    </>
   );
 }

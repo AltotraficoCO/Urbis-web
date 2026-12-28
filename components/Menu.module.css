@@ -1,0 +1,25 @@
+.menu { position: sticky; top: 0; z-index: 45; background: #14403E; color: #F4EDE1; }
+.portada { position: absolute; left: 0; right: 0; background: none; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1440px; min-height: 68px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+.logo { display: block; line-height: 0; }
+.logo img { width: auto; height: 32px; }
+.enlaces { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 34px); margin-left: auto; font: 500 15px/1 var(--sans); }
+.enlaces a { padding: 14px 0; color: #F4EDE1; text-decoration: none; }
+.enlaces a:hover, .enlaces a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; text-decoration-color: #E66A45; }
+.enlaces .cta { padding: 14px 18px; border-radius: 2px; background: #F4EDE1; color: #14403E; font-weight: 600; }
+.enlaces .cta:hover { background: #fff; text-decoration: none; }
+.menu :focus-visible { outline: 2px solid #F4EDE1; outline-offset: 4px; }
+.boton { display: none; min-height: 44px; padding: 0 16px; border: 1px solid rgba(244,237,225,.6); border-radius: 2px; background: none; cursor: pointer; font: 600 14px/1 var(--sans); }
+.portada .boton { background: rgba(11,37,36,.6); }
+
+@media (max-width: 959px) {
+  .barra { min-height: 60px; }
+  .logo img { height: 28px; }
+  .boton { display: block; margin-left: auto; }
+  .enlaces { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 24px 24px; background: #14403E; font-size: 18px; }
+  .abierto .enlaces { display: flex; }
+  .portada.abierto { background: #14403E; }
+  .enlaces a { padding: 18px 0; border-top: 1px solid rgba(244,237,225,.25); }
+  .enlaces a:first-child { border-top: 0; }
+  .enlaces .cta { margin-top: 10px; border: 0; text-align: center; }
+}

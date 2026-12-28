@@ -35,7 +35,7 @@ export default function Apartamentos({ onCta }: { onCta(tipo: number, e: MouseEv
 
   return (
     <>
-      <section className={s.claro} aria-labelledby="apt-titulo">
+      <section id="apartamentos" className={s.claro} aria-labelledby="apt-titulo">
         <div className={s.wrap}>
           <div className={s.explorador}>
             <div className={s.columna}>

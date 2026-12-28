@@ -11,7 +11,7 @@ const EXTERNO = (
 
 export default function Ubicacion() {
   return (
-    <section className={`${s.claro} ${s.ubicacion}`} aria-labelledby="ubicacion-titulo">
+    <section id="ubicacion" className={`${s.claro} ${s.ubicacion}`} aria-labelledby="ubicacion-titulo">
       <div className={`${s.wrap} ${s.ubicacionGrid}`}>
         <Revela className={s.encabezado}>
           <p className={s.kicker}>LA UBICACIÓN · TORICES</p>

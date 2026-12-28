@@ -8,8 +8,9 @@ import Amenidades from './Amenidades';
 import Apartamentos from './Apartamentos';
 import CompraYCierre from './CompraYCierre';
 import EscenaDiaNoche from './EscenaDiaNoche';
+import Menu from './Menu';
 import ZonasComunes from './ZonasComunes';
-import { RUTA_DISPONIBILIDAD, unidadDe } from '@/lib/disponibilidad';
+import { RUTA_DISPONIBILIDAD, contar, unidadDe } from '@/lib/disponibilidad';
 import { TOPE_VIS, tipoDe } from '@/lib/proyecto';
 import { WHATSAPP_URL, WHATSAPP_VISIBLE } from '@/lib/sitio';
 import PistaScroll from './PistaScroll';
@@ -183,6 +184,7 @@ export default function Landing() {
     <>
       <a href="#formulario" onClick={goForm} className={s.skip}>Ir al formulario de contacto</a>
 
+      <Menu portada />
       <main>
         <section id="inicio" className={s.hero}>
           <div className={`${s.heroBg} ${s.fade}`}>
@@ -210,7 +212,7 @@ export default function Landing() {
                 Torices, Cartagena de Indias
               </p>
               <Link href={RUTA_DISPONIBILIDAD} onClick={() => track('disponibilidad_click', { label: 'hero' })} className={`${s.disponibilidad} ${s.up}`} style={delay(340)}>
-                <span>Ver disponibilidad</span>{FLECHA}
+                <span>Quedan {contar('disponible')} en la Etapa 1. Mira cuáles</span>{FLECHA}
               </Link>
             </div>
 

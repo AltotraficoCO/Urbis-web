@@ -4,6 +4,8 @@ export const RUTA_DISPONIBILIDAD = '/disponibilidad';
 
 /** Fecha del informe de ventas del que salen los estados. Se cambia junto con CORTE. */
 export const FECHA_CORTE = '2026-12-23';
+/** Vendidos en el informe anterior: de aquí sale el ritmo de ventas que muestra la página. */
+export const CORTE_ANTERIOR = { fecha: '2026-12-14', vendidos: 27 };
 
 // Estado de cada apartamento de la Etapa 1, por piso. Orden de las letras: POSICIONES_E1.
 //   V = vendido · P = en proceso (reservado u opcionado) · D = disponible · - = no existe
@@ -61,6 +63,13 @@ export const numeroDe = (piso: number, posicion: number) => piso * 100 + posicio
 
 export const contar = (estado: Estado, pisos = PISOS) =>
   pisos.reduce((n, p) => n + POSICIONES_E1.filter(x => estadoDe(p, x) === estado).length, 0);
+
+/** Tramos de altura, de arriba hacia abajo. */
+export const RANGOS = [[21, 30], [11, 20], [1, 10]].map(([desde, hasta]) => {
+  const pisos = PISOS.filter(p => p >= desde && p <= hasta);
+  const quedan = contar('disponible', pisos);
+  return { desde, hasta, quedan, total: quedan + contar('vendido', pisos) + contar('proceso', pisos) };
+});
 
 /** Datos de un número de apartamento (1904), o null si no es uno de la Etapa 1. */
 export function unidadDe(numero: unknown) {
